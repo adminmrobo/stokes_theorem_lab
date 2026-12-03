@@ -16,7 +16,7 @@
   }
  ],
  "date": "2026-12-03",
- "version": "1.0",
+ "version": "1.1",
  "language": [
   "ko"
  ],
@@ -35,5 +35,5 @@
  "educationalLevel": "입문",
  "learningResourceType": "interactive explainer",
  "registry": "KG_00_registry 0.2",
- "suggestedCitation": "안상선 (2026). 하이퍼 파라미터 안전 점검 — 테두리만 돌아도 안이 보인다. 스토크스 정리 연구실 v1.0."
+ "suggestedCitation": "안상선 (2026). 하이퍼 파라미터 안전 점검 — 테두리만 돌아도 안이 보인다. 스토크스 정리 연구실 v1.1."
 }

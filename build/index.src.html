@@ -35,7 +35,7 @@
   <h1>하이퍼 파라미터 안전 점검 — 테두리만 돌아도 안이 보인다</h1>
   <p class="question">물이 얼마나 도는지 알고 싶을 때, 수조 안을 다 재야 할까 — 둘레를 한 바퀴만 돌면 될까?</p>
   <p class="lead">연구실이 큰 일을 맡았습니다. 개장을 앞둔 테마파크 "하이퍼 파라미터"의 안전 점검입니다. 초파리 연구원 팀은 "안쪽을 다 재야 안전하다"며 물레방아를 띄우고, 주판봇 팀은 "테두리 한 바퀴면 충분하다"며 둘레만 돕니다. 첫 현장 반장을 맡은 조수 하루가 판정합니다. 열세 군데 놀이기구에서 두 팀의 숫자는 늘 같았습니다. 왜일까요? 그 답이 스토크스 정리이고, 마지막 3부에서는 같은 원리를 AI 안전 감시에 씁니다.</p>
-  <p class="byline">글 · 안상선 ((주)M-Robo 대표) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a> · 2026-12-03 · v1.0</p>
+  <p class="byline">글 · 안상선 ((주)M-Robo 대표) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a> · 2026-12-03 · v1.1</p>
   <div class="start"><b>처음이라면</b> 1부 → 2부 → 3부 순서로 보세요. 장마다 <b>하루 따라 하기 실습실</b>이 있어, 하루가 3차원 좌표 (x, y, z)에서 시범을 보이면 시아는 똑같이, 모아는 조건 하나를 바꿔 따라 하고, 마지막에 여러분 차례가 옵니다. <b>움직이는 그림</b>은 손가락이나 마우스로 끌어 돌릴 수 있습니다.</div>
   <div class="kpis" aria-label="숫자 요약">
     <div class="kpi m"><b>13곳</b><span>점검한 놀이기구·시설 (원자료 카드 10장 + AI 3장)</span></div>
@@ -90,6 +90,15 @@
 <footer><div class="wrap">
   <div class="nextpart"><span></span><a href="part1.html">1부 · 소용돌이 점검 시작 →</a></div>
   <h3>원자료와 다르게 쓴 곳</h3><ul><li>원자료 4번 카드는 "회전 ∇ × F = 2ẑ"를 보이며 결과 2π만 적습니다. 이 페이지에서는 "물레방아는 회전의 절반 속도로 돈다"는 점을 함께 밝힙니다(1장).</li><li>원자료 5번 카드의 "돔은 바깥쪽 법선, 원판은 위쪽 법선"은 맞지만, 두 곡면 사이에 흐름이 정의되지 않는 곳이 없어야 한다는 조건은 짧게만 나옵니다. 이 페이지에서는 기둥 소용돌이 예로 그 조건이 깨질 때를 보여 줍니다(5장).</li><li>원자료 7·8·9번 카드의 내용은 그대로 따르되, 무대는 이 페이지가 새로 정했습니다(평면 안내도, 급수관이 있는 아쿠아리움, 롤러코스터 오르막).</li><li>3부(11~13장)는 원자료에 없는 추가입니다. 수치는 교육용으로 만든 예시이며, 실제 시설·제품의 값이 아닙니다.</li></ul>
+  <h3>참고 문헌</h3>
+  <ul>
+    <li>@eeanimation. Vector Calculus / Stokes Series (인포그래픽 10장). 사용자 제공, 원 게시처 확인 중.</li>
+    <li>Green, G. (1828). An Essay on the Application of Mathematical Analysis to the Theories of Electricity and Magnetism. Nottingham.</li>
+    <li>Katz, V. J. (1979). The History of Stokes' Theorem. Mathematics Magazine, 52(3), 146–156.</li>
+    <li>Horn, B. K. P., &amp; Schunck, B. G. (1981). Determining Optical Flow. Artificial Intelligence, 17, 185–203.</li>
+    <li>Helbing, D., Johansson, A., &amp; Al-Abideen, H. Z. (2007). Dynamics of Crowd Disasters: An Empirical Study. Physical Review E, 75, 046109.</li>
+    <li>Bergstra, J., &amp; Bengio, Y. (2012). Random Search for Hyper-Parameter Optimization. Journal of Machine Learning Research, 13, 281–305.</li>
+  </ul>
   <h3>그림과 자료</h3>
   <ul>
     <li>원자료: @eeanimation 「Vector Calculus / Stokes Series」 인포그래픽 10장. 순서와 주제를 따랐고, 그림과 이야기는 새로 만들었습니다.</li>
@@ -97,7 +106,7 @@
     <li>3차원 실습과 움직이는 그림은 외부 라이브러리 없이 이 페이지의 코드가 그립니다. 모든 값은 저장소의 검산 스크립트(code/check_numbers.js)로 확인했습니다.</li>
     <li>테마파크 "하이퍼 파라미터"와 점검 이야기는 가상입니다. 실제 유원시설 안전성 검사는 관련 법령(관광진흥법)에 따라 전문 기관이 합니다.</li>
   </ul>
-  <p>글 · 안상선 ((주)M-Robo 대표) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a> · 2026-12-03 · v1.0 · 스토크스 정리 연구실</p>
+  <p>글 · 안상선 ((주)M-Robo 대표) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a> · 2026-12-03 · v1.1 · 스토크스 정리 연구실</p>
 </div></footer>
 <script>
 /*@@SPRITES@@*/

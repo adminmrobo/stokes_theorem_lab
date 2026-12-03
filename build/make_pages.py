@@ -59,12 +59,18 @@ def nav(here):
 def dlg_html(key, cls='dialog'):
     return f'<div class="{cls}" data-dlg="{key}"></div>'
 
+def bridge(n, here):
+    a = f'<a href="{ch_href(n-1, here)}">← 앞 장 {CIRC[n-2]} {CH[n-1]["title"].split(" — ")[0]}</a>' if n > 1 else '<a href="index.html#map">← 공원 지도</a>'
+    b = f'<a href="{ch_href(n+1, here)}">다음 장 {CIRC[n]} {CH[n+1]["title"].split(" — ")[0]} →</a>' if n < 13 else '<a href="#sum">정리 →</a>'
+    return f'<p class="bridge-line" aria-label="개념 지도에서 이 장의 위치">{a}<span>지금 {CIRC[n-1]} {CH[n]["title"].split(" — ")[0]}</span>{b}</p>'
+
 def chapter(c, here):
     n, cid = c['n'], c['id']
     t = []
     t.append(f'<section class="sec" id="{cid}" aria-labelledby="h-{cid}"><div class="wrap">')
     t.append(f'  <h2 id="h-{cid}"><span class="hex">{n}</span>{n}장 {CIRC[n-1]} — {c["title"]} <span class="sub">{c["ride"]} · 원자료 {esc(c["card"])}</span></h2>')
     t.append('  ' + ''.join(f'<span class="tag">{x}</span>' for x in c['tags']))
+    t.append('  ' + bridge(n, here))
     t.append(f'  <figure class="ill mid"><img src="img/{cid}_scene.webp" width="1200" height="900" alt="{esc(c["scene_alt"])}" loading="lazy" decoding="async"></figure>')
     t.append('  ' + dlg_html(cid + 'o'))
     t.append('  <div class="sum3"><b>이 장을 3줄로</b><ol>' + ''.join(f'<li>{x}</li>' for x in c['sum3']) + '</ol></div>')
@@ -95,6 +101,7 @@ def chapter(c, here):
     t.append(f'  <div class="docwrap"><img data-mood="doc_e12" alt="" aria-hidden="true"><div><b>박사의 정리</b> {c["doc_wrap"]}</div></div>')
     t.append(f'  <p class="lim"><b>이 장의 한계</b> {c["limit"]}</p>')
     t.append(f'  <div class="quiz" data-quiz="{cid}"></div>')
+    if n < 13: t.append(f'  <p class="nextch"><a href="{ch_href(n+1, here)}">다음 장 {CIRC[n]} {CH[n+1]["short"]} — {CH[n+1]["title"].split(" — ")[0]} →</a></p>')
     t.append('</div></section>\n')
     return '\n'.join(t)
 
@@ -103,6 +110,15 @@ def footer(extra=''):
     return f'''<footer><div class="wrap">
   {extra}
   <h3>원자료와 다르게 쓴 곳</h3><ul>{fx}</ul>
+  <h3>참고 문헌</h3>
+  <ul>
+    <li>@eeanimation. Vector Calculus / Stokes Series (인포그래픽 10장). 사용자 제공, 원 게시처 확인 중.</li>
+    <li>Green, G. (1828). An Essay on the Application of Mathematical Analysis to the Theories of Electricity and Magnetism. Nottingham.</li>
+    <li>Katz, V. J. (1979). The History of Stokes' Theorem. Mathematics Magazine, 52(3), 146–156.</li>
+    <li>Horn, B. K. P., &amp; Schunck, B. G. (1981). Determining Optical Flow. Artificial Intelligence, 17, 185–203.</li>
+    <li>Helbing, D., Johansson, A., &amp; Al-Abideen, H. Z. (2007). Dynamics of Crowd Disasters: An Empirical Study. Physical Review E, 75, 046109.</li>
+    <li>Bergstra, J., &amp; Bengio, Y. (2012). Random Search for Hyper-Parameter Optimization. Journal of Machine Learning Research, 13, 281–305.</li>
+  </ul>
   <h3>그림과 자료</h3>
   <ul>
     <li>원자료: @eeanimation 「Vector Calculus / Stokes Series」 인포그래픽 10장. 순서와 주제를 따랐고, 그림과 이야기는 새로 만들었습니다.</li>
@@ -221,6 +237,7 @@ def page_part(p):
   <p class="lead">{lead}</p>
   <p class="byline">{AUTHOR} · {DATE} · v{VERSION} · <a href="index.html#map">공원 지도로</a></p>
   <div class="toc13">{chips}</div>
+  <p class="muted" style="font-size:13.5px">테마파크 "하이퍼 파라미터"와 점검 이야기는 비유입니다. 실제 유원시설 안전성 검사는 관련 법령(관광진흥법)에 따라 전문 기관이 하며, 이 페이지의 수치는 교육용 예시입니다. <a href="index.html#prologue">자세히</a></p>
 </div></header>
 <main>
 ''')

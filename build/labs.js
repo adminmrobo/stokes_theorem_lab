@@ -35,7 +35,7 @@ function ch1(){return {no:'①',title:'물레방아를 띄워 회전 읽기 — 
  {who:'doc',m:'doc_e12',say:'모아의 소용돌이에서도 해 볼까요? 안쪽 합(자리마다 다른 회전을 다 더함)과 테두리 한 바퀴가 모두 <b>2π/e ≈ 2.31</b>로 같습니다. 회전이 자리마다 달라도 같아진다는 것, 이것이 스토크스 정리입니다.',
   items:function(st,t){return w1(F.gauss,[[0,0,0],[0.5,0,0],[0.9,0,0]],t,null,true);},rows:function(){var inner=K.surfInt(function(p){return K.curl(F.gauss,p);},function(r,a){return [r*Math.cos(a),r*Math.sin(a),0];},0,1,0,TAU,60,120);return [['안쪽 합 (회전을 넓이로 더함)',f2(inner)],['테두리 한 바퀴',f2(C1g)],['2π ÷ e',f2(TAU/Math.E)]];}}
  ]};}
-function w1(Fn,wheels,t,spin,showRim){var it=[ax(),disk(1),{t:'field',F:Fn,pts:diskPts(0.9,7,0),scale:0.35,max:0.25}];
+function w1(Fn,wheels,t,spin,showRim){var it=[ax({olab:false}),disk(1),{t:'field',F:Fn,pts:diskPts(0.9,7,0),scale:0.35,max:0.25}];
   wheels.forEach(function(p){var c=K.curl(Fn,p)[2];it.push({t:'wheel',p:p,a:(spin==null?c/2:c/2)*t*1.2,r:0.13});});
   it.push(showRim?rim(1,0,OR,1,4):{t:'poly',pts:K.circlePts(O,EX,EY,1,96),c:'rgba(217,119,26,.45)',w:1.6,close:true});return it;}
 

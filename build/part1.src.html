@@ -29,13 +29,15 @@
   <h1>1부 · 소용돌이 점검</h1>
   <p class="question">급류 수조부터 섬이 있는 유수풀까지 — 스토크스 정리 본론</p>
   <p class="lead">1부에서는 원자료 카드 1~6장을 따라 스토크스 정리의 본론을 봅니다. 안쪽 합과 테두리 한 바퀴가 왜 같은지(3장), 방향은 어떻게 정하는지(2장), 곡면을 바꿔도 되는 조건(5장), 구멍이 있을 때(6장)까지.</p>
-  <p class="byline">글 · 안상선 ((주)M-Robo 대표) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a> · 2026-12-03 · v1.0 · <a href="index.html#map">공원 지도로</a></p>
+  <p class="byline">글 · 안상선 ((주)M-Robo 대표) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a> · 2026-12-03 · v1.1 · <a href="index.html#map">공원 지도로</a></p>
   <div class="toc13"><a href="#ch01"><img src="img/ch01_scene.webp" alt="" loading="lazy" decoding="async"><span><b>①</b>급류 수조<br><small class="muted">안쪽 회전을 다 더하면 = 테두리 한 바퀴</small></span></a><a href="#ch02"><img src="img/ch02_scene.webp" alt="" loading="lazy" decoding="async"><span><b>②</b>회전목마<br><small class="muted">오른손 규칙</small></span></a><a href="#ch03"><img src="img/ch03_scene.webp" alt="" loading="lazy" decoding="async"><span><b>③</b>범퍼카 바닥<br><small class="muted">공유 경계는 서로 지워진다</small></span></a><a href="#ch04"><img src="img/ch04_scene.webp" alt="" loading="lazy" decoding="async"><span><b>④</b>커피잔<br><small class="muted">커피잔 회전판으로 직접 계산하기</small></span></a><a href="#ch05"><img src="img/ch05_scene.webp" alt="" loading="lazy" decoding="async"><span><b>⑤</b>돔 천막<br><small class="muted">같은 테두리, 다른 곡면</small></span></a><a href="#ch06"><img src="img/ch06_scene.webp" alt="" loading="lazy" decoding="async"><span><b>⑥</b>도넛 유수풀<br><small class="muted">구멍이 있으면 테두리가 둘</small></span></a></div>
+  <p class="muted" style="font-size:13.5px">테마파크 "하이퍼 파라미터"와 점검 이야기는 비유입니다. 실제 유원시설 안전성 검사는 관련 법령(관광진흥법)에 따라 전문 기관이 하며, 이 페이지의 수치는 교육용 예시입니다. <a href="index.html#prologue">자세히</a></p>
 </div></header>
 <main>
 <section class="sec" id="ch01" aria-labelledby="h-ch01"><div class="wrap">
   <h2 id="h-ch01"><span class="hex">1</span>1장 ① — 안쪽 회전을 다 더하면 = 테두리 한 바퀴 <span class="sub">급류 타기 원형 수조 · 원자료 01 Stokes&#x27; theorem</span></h2>
   <span class="tag">방법: 스토크스 정리</span><span class="tag">측정: 물레방아(회전 측정기)</span><span class="tag">일상: 욕조 물 빠질 때의 소용돌이</span>
+  <p class="bridge-line" aria-label="개념 지도에서 이 장의 위치"><a href="index.html#map">← 공원 지도</a><span>지금 ① 안쪽 회전을 다 더하면 = 테두리 한 바퀴</span><a href="#ch02">다음 장 ② 오른손 규칙 →</a></p>
   <figure class="ill mid"><img src="img/ch01_scene.webp" width="1200" height="900" alt="급류 수조에서 초파리 팀은 작은 물레방아를 띄워 회전을 재고, 주판봇 팀은 둘레 레일을 한 바퀴 돌며 흐름을 잰다. 가운데 하루가 같은 색으로 빛나는 점수판 두 개를 든다" loading="lazy" decoding="async"></figure>
   <div class="dialog" data-dlg="ch01o"></div>
   <div class="sum3"><b>이 장을 3줄로</b><ol><li>안쪽을 다 재기: 물이 자리마다 얼마나 도는지(회전)를 작은 조각마다 재서 넓이만큼 더합니다.</li><li>테두리 한 바퀴: 둘레를 따라 물이 미는 양(순환량)을 더합니다.</li><li>둘은 언제나 같습니다. 이것이 스토크스 정리이고, 이 페이지 전체가 "왜 같은가"를 하나씩 확인합니다.</li></ol></div>
@@ -58,10 +60,12 @@
   <div class="docwrap"><img data-mood="doc_e12" alt="" aria-hidden="true"><div><b>박사의 정리</b> 물이 얼마나 도는지 알고 싶을 때, 안쪽을 다 재지 않아도 테두리 한 바퀴로 알 수 있습니다. 점검 비용이 크게 줄어드는 이유가 여기 있습니다.</div></div>
   <p class="lim"><b>이 장의 한계</b> 물레방아 속도가 "회전의 절반"인 것은 아주 작은 물레방아일 때의 이야기입니다. 실제 물레방아는 크기가 있어 주변 흐름을 평균 내서 돕니다. 이 장에서는 흐름을 평평한 바닥 위에서만 보았습니다.</p>
   <div class="quiz" data-quiz="ch01"></div>
+  <p class="nextch"><a href="#ch02">다음 장 ② 회전목마 — 오른손 규칙 →</a></p>
 </div></section>
 <section class="sec" id="ch02" aria-labelledby="h-ch02"><div class="wrap">
   <h2 id="h-ch02"><span class="hex">2</span>2장 ② — 오른손 규칙 — 엄지(법선)가 테두리 방향을 정한다 <span class="sub">회전목마 · 원자료 02 Right-hand rule</span></h2>
   <span class="tag">방법: 오른손 규칙</span><span class="tag">설정: 법선 방향</span><span class="tag">일상: 병뚜껑 돌리기</span>
+  <p class="bridge-line" aria-label="개념 지도에서 이 장의 위치"><a href="#ch01">← 앞 장 ① 안쪽 회전을 다 더하면 = 테두리 한 바퀴</a><span>지금 ② 오른손 규칙</span><a href="#ch03">다음 장 ③ 공유 경계는 서로 지워진다 →</a></p>
   <figure class="ill mid"><img src="img/ch02_scene.webp" width="1200" height="900" alt="회전목마 앞에서 반대로 돈 초파리와 주판봇이 부딪히고, 하루가 오른손 엄지를 위로 세워 방향을 판정한다" loading="lazy" decoding="async"></figure>
   <div class="dialog" data-dlg="ch02o"></div>
   <div class="sum3"><b>이 장을 3줄로</b><ol><li>곡면에는 앞뒤가 있습니다. 앞쪽을 가리키는 수직 화살표가 법선입니다.</li><li>오른손 엄지를 법선에 맞추면, 나머지 손가락이 감기는 쪽이 테두리의 "양의 방향"입니다.</li><li>법선을 뒤집으면 테두리 방향도 뒤집혀서, 정리의 양쪽 값이 함께 부호를 바꿉니다. 그래서 식은 계속 맞습니다.</li></ol></div>
@@ -84,10 +88,12 @@
   <div class="docwrap"><img data-mood="doc_e12" alt="" aria-hidden="true"><div><b>박사의 정리</b> 방향을 하나로 약속하는 일은 사소해 보이지만, 두 팀 숫자를 비교하려면 반드시 먼저 해야 합니다. 데이터를 합칠 때 단위와 부호를 맞추는 것과 같습니다.</div></div>
   <p class="lim"><b>이 장의 한계</b> 여기서는 판판한 원판만 기울였습니다. 휘어진 곡면은 자리마다 법선이 다르지만, 오른손 규칙은 자리마다 똑같이 적용합니다(5장).</p>
   <div class="quiz" data-quiz="ch02"></div>
+  <p class="nextch"><a href="#ch03">다음 장 ③ 범퍼카 바닥 — 공유 경계는 서로 지워진다 →</a></p>
 </div></section>
 <section class="sec" id="ch03" aria-labelledby="h-ch03"><div class="wrap">
   <h2 id="h-ch03"><span class="hex">3</span>3장 ③ — 공유 경계는 서로 지워진다 — 왜 안쪽 합 = 테두리인가 <span class="sub">범퍼카 바닥 · 원자료 03 Interior edges cancel</span></h2>
   <span class="tag">방법: 조각 나누기</span><span class="tag">원리: 안쪽 경계 상쇄</span><span class="tag">일상: 이웃집 사이 울타리</span>
+  <p class="bridge-line" aria-label="개념 지도에서 이 장의 위치"><a href="#ch02">← 앞 장 ② 오른손 규칙</a><span>지금 ③ 공유 경계는 서로 지워진다</span><a href="#ch04">다음 장 ④ 커피잔 회전판으로 직접 계산하기 →</a></p>
   <figure class="ill mid"><img src="img/ch03_scene.webp" width="1200" height="900" alt="범퍼카장 바닥 타일마다 고리 화살표를 그리다 지친 초파리 팀, 하루가 두 타일 사이 반대 화살표가 사라지는 곳을 가리킨다" loading="lazy" decoding="async"></figure>
   <div class="dialog" data-dlg="ch03o"></div>
   <div class="sum3"><b>이 장을 3줄로</b><ol><li>곡면을 작은 조각으로 나누고, 조각마다 테두리를 같은 규칙(반시계)으로 돕니다.</li><li>이웃 조각은 공유하는 경계를 서로 반대 방향으로 지나가서, 그 값이 짝지어 0이 됩니다.</li><li>남는 것은 바깥 테두리뿐입니다. 조각이 아주 작아지면 조각 값 = 회전 × 넓이가 되어, 스토크스 정리가 완성됩니다.</li></ol></div>
@@ -110,10 +116,12 @@
   <div class="docwrap"><img data-mood="doc_e12" alt="" aria-hidden="true"><div><b>박사의 정리</b> 큰 문제를 작은 조각으로 나누고, 조각 사이 주고받는 양이 서로 지워지는지 확인하는 것 — 회계에서 부서 간 거래를 지우고 회사 전체 손익을 보는 것과 같은 생각입니다.</div></div>
   <p class="lim"><b>이 장의 한계</b> 여기서는 회전이 어디서나 같은 흐름이라 조각 값이 모두 같았습니다. 회전이 자리마다 다르면 조각을 더 잘게 나눠야 조각 값 ≈ 회전 × 넓이가 정확해집니다.</p>
   <div class="quiz" data-quiz="ch03"></div>
+  <p class="nextch"><a href="#ch04">다음 장 ④ 커피잔 — 커피잔 회전판으로 직접 계산하기 →</a></p>
 </div></section>
 <section class="sec" id="ch04" aria-labelledby="h-ch04"><div class="wrap">
   <h2 id="h-ch04"><span class="hex">4</span>4장 ④ — 커피잔 회전판으로 직접 계산하기 — 2 × π = 2π <span class="sub">커피잔 놀이기구 · 원자료 04 Unit-disk example</span></h2>
   <span class="tag">방법: 회전 × 넓이</span><span class="tag">예제: 단위 원판</span><span class="tag">일상: 돌아가는 턴테이블</span>
+  <p class="bridge-line" aria-label="개념 지도에서 이 장의 위치"><a href="#ch03">← 앞 장 ③ 공유 경계는 서로 지워진다</a><span>지금 ④ 커피잔 회전판으로 직접 계산하기</span><a href="#ch05">다음 장 ⑤ 같은 테두리, 다른 곡면 →</a></p>
   <figure class="ill mid"><img src="img/ch04_scene.webp" width="1200" height="900" alt="커피잔 회전판의 반지름을 재는 모아와 X2, 주판을 튕기는 주판봇, 회전판을 보는 하루와 원형 그림을 든 박사" loading="lazy" decoding="async"></figure>
   <div class="dialog" data-dlg="ch04o"></div>
   <div class="sum3"><b>이 장을 3줄로</b><ol><li>회전판이 1초에 ω라디안 돌면 바닥 속도는 F = ω(−y, x, 0), 회전은 어디서나 2ω입니다.</li><li>안쪽 합 = 회전 2ω × 넓이 πr². 테두리 한 바퀴 = 가장자리 속도 ωr × 둘레 2πr. 둘 다 2ωπr².</li><li>반지름 1, ω = 1이면 2π ≈ 6.28. 반지름이 2배면 넓이처럼 4배가 됩니다.</li></ol></div>
@@ -136,10 +144,12 @@
   <div class="docwrap"><img data-mood="doc_e12" alt="" aria-hidden="true"><div><b>박사의 정리</b> "2배로 키우면 2배"라는 직감은 넓이 문제에서 자주 틀립니다. AI가 "규모를 2배로 하면 효과도 2배"라고 답하면 무엇의 제곱에 비례하는지 꼭 물어보세요.</div></div>
   <p class="lim"><b>이 장의 한계</b> 실제 커피잔 놀이기구는 큰 판 위에 작은 잔이 따로 돕니다. 여기서는 큰 판 하나의 회전만 보았습니다.</p>
   <div class="quiz" data-quiz="ch04"></div>
+  <p class="nextch"><a href="#ch05">다음 장 ⑤ 돔 천막 — 같은 테두리, 다른 곡면 →</a></p>
 </div></section>
 <section class="sec" id="ch05" aria-labelledby="h-ch05"><div class="wrap">
   <h2 id="h-ch05"><span class="hex">5</span>5장 ⑤ — 같은 테두리, 다른 곡면 — 계산하기 쉬운 쪽을 고른다 <span class="sub">서커스 돔 천막 · 원자료 05 One rim, two surfaces</span></h2>
   <span class="tag">방법: 곡면 바꾸기</span><span class="tag">조건: 흐름이 매끄러울 것</span><span class="tag">일상: 비눗방울 고리</span>
+  <p class="bridge-line" aria-label="개념 지도에서 이 장의 위치"><a href="#ch04">← 앞 장 ④ 커피잔 회전판으로 직접 계산하기</a><span>지금 ⑤ 같은 테두리, 다른 곡면</span><a href="#ch06">다음 장 ⑥ 구멍이 있으면 테두리가 둘 →</a></p>
   <figure class="ill mid"><img src="img/ch05_scene.webp" width="1200" height="900" alt="같은 테두리를 가진 돔 천막과 평평한 덮개를 초파리와 주판봇이 각각 재고, 하루가 훌라후프로 두 테두리를 맞춰 본다" loading="lazy" decoding="async"></figure>
   <div class="dialog" data-dlg="ch05o"></div>
   <div class="sum3"><b>이 장을 3줄로</b><ol><li>스토크스 정리의 한쪽은 테두리만 봅니다. 그러니 테두리가 같으면, 그 테두리에 걸친 어떤 곡면으로 계산해도 값이 같습니다.</li><li>그래서 휘어진 돔 대신 평평한 덮개처럼 계산하기 쉬운 곡면을 골라도 됩니다.</li><li>조건: 두 곡면 사이에서 흐름이 매끄러워야 합니다. 정의되지 않는 줄(소용돌이 기둥)이 끼면 값이 달라집니다.</li></ol></div>
@@ -163,10 +173,12 @@
   <div class="docwrap"><img data-mood="doc_e12" alt="" aria-hidden="true"><div><b>박사의 정리</b> 계산을 쉽게 바꾸는 요령은 강력하지만, 바꿔도 되는 조건을 먼저 확인해야 합니다. "조건부터 묻기"가 AI 결과를 검토하는 첫 질문입니다.</div></div>
   <p class="lim"><b>이 장의 한계</b> 기둥 소용돌이는 z축 위에서 속도가 끝없이 커져 실제 물에서는 생기지 않습니다. 정리의 조건이 왜 필요한지 보여 주려고 넣은 예입니다.</p>
   <div class="quiz" data-quiz="ch05"></div>
+  <p class="nextch"><a href="#ch06">다음 장 ⑥ 도넛 유수풀 — 구멍이 있으면 테두리가 둘 →</a></p>
 </div></section>
 <section class="sec" id="ch06" aria-labelledby="h-ch06"><div class="wrap">
   <h2 id="h-ch06"><span class="hex">6</span>6장 ⑥ — 구멍이 있으면 테두리가 둘 — 안쪽은 반대로 돈다 <span class="sub">섬이 있는 도넛형 유수풀 · 원자료 06 Surface with a hole</span></h2>
   <span class="tag">방법: 테두리 모두 더하기</span><span class="tag">규칙: 곡면을 늘 왼쪽에</span><span class="tag">일상: 베이글 둘레</span>
+  <p class="bridge-line" aria-label="개념 지도에서 이 장의 위치"><a href="#ch05">← 앞 장 ⑤ 같은 테두리, 다른 곡면</a><span>지금 ⑥ 구멍이 있으면 테두리가 둘</span><a href="part2.html#ch07">다음 장 ⑦ 바닥이 평평하면 →</a></p>
   <figure class="ill mid"><img src="img/ch06_scene.webp" width="1200" height="900" alt="도넛 모양 유수풀에서 주판봇 팀이 바깥만 돌고, 섬 위 X3가 손을 흔들며, 하루가 섬 둘레의 반대 방향 고리를 가리킨다" loading="lazy" decoding="async"></figure>
   <div class="dialog" data-dlg="ch06o"></div>
   <div class="sum3"><b>이 장을 3줄로</b><ol><li>곡면에 구멍이 있으면 테두리가 여러 개입니다. 모든 테두리를 더해야 합니다.</li><li>방향 규칙: 테두리를 걸을 때 곡면(물)이 늘 왼쪽에 있게 걷습니다. 그러면 바깥은 반시계, 안쪽(섬 둘레)은 시계 방향이 됩니다.</li><li>안쪽 테두리를 빠뜨리면 값이 틀립니다. 구멍 넓이만큼의 회전이 빠지지 않고 남기 때문입니다.</li></ol></div>
@@ -189,11 +201,21 @@
   <div class="docwrap"><img data-mood="doc_e12" alt="" aria-hidden="true"><div><b>박사의 정리</b> 빠뜨린 경계 하나가 전체 숫자를 틀리게 만듭니다. 점검표에 "모든 테두리를 셌는가"를 한 줄 넣는 이유입니다.</div></div>
   <p class="lim"><b>이 장의 한계</b> 섬이 여러 개면 섬마다 둘레를 시계 방향으로 더합니다. 이 장에서는 섬 하나만 보았습니다.</p>
   <div class="quiz" data-quiz="ch06"></div>
+  <p class="nextch"><a href="part2.html#ch07">다음 장 ⑦ 평면 안내도 — 바닥이 평평하면 →</a></p>
 </div></section>
 </main>
 <footer><div class="wrap">
   <div class="nextpart"><a href="index.html#map">← 공원 지도</a><a href="part2.html">2부 · 다른 구역도 같은 원리일까 →</a></div>
   <h3>원자료와 다르게 쓴 곳</h3><ul><li>원자료 4번 카드는 "회전 ∇ × F = 2ẑ"를 보이며 결과 2π만 적습니다. 이 페이지에서는 "물레방아는 회전의 절반 속도로 돈다"는 점을 함께 밝힙니다(1장).</li><li>원자료 5번 카드의 "돔은 바깥쪽 법선, 원판은 위쪽 법선"은 맞지만, 두 곡면 사이에 흐름이 정의되지 않는 곳이 없어야 한다는 조건은 짧게만 나옵니다. 이 페이지에서는 기둥 소용돌이 예로 그 조건이 깨질 때를 보여 줍니다(5장).</li><li>원자료 7·8·9번 카드의 내용은 그대로 따르되, 무대는 이 페이지가 새로 정했습니다(평면 안내도, 급수관이 있는 아쿠아리움, 롤러코스터 오르막).</li><li>3부(11~13장)는 원자료에 없는 추가입니다. 수치는 교육용으로 만든 예시이며, 실제 시설·제품의 값이 아닙니다.</li></ul>
+  <h3>참고 문헌</h3>
+  <ul>
+    <li>@eeanimation. Vector Calculus / Stokes Series (인포그래픽 10장). 사용자 제공, 원 게시처 확인 중.</li>
+    <li>Green, G. (1828). An Essay on the Application of Mathematical Analysis to the Theories of Electricity and Magnetism. Nottingham.</li>
+    <li>Katz, V. J. (1979). The History of Stokes' Theorem. Mathematics Magazine, 52(3), 146–156.</li>
+    <li>Horn, B. K. P., &amp; Schunck, B. G. (1981). Determining Optical Flow. Artificial Intelligence, 17, 185–203.</li>
+    <li>Helbing, D., Johansson, A., &amp; Al-Abideen, H. Z. (2007). Dynamics of Crowd Disasters: An Empirical Study. Physical Review E, 75, 046109.</li>
+    <li>Bergstra, J., &amp; Bengio, Y. (2012). Random Search for Hyper-Parameter Optimization. Journal of Machine Learning Research, 13, 281–305.</li>
+  </ul>
   <h3>그림과 자료</h3>
   <ul>
     <li>원자료: @eeanimation 「Vector Calculus / Stokes Series」 인포그래픽 10장. 순서와 주제를 따랐고, 그림과 이야기는 새로 만들었습니다.</li>
@@ -201,7 +223,7 @@
     <li>3차원 실습과 움직이는 그림은 외부 라이브러리 없이 이 페이지의 코드가 그립니다. 모든 값은 저장소의 검산 스크립트(code/check_numbers.js)로 확인했습니다.</li>
     <li>테마파크 "하이퍼 파라미터"와 점검 이야기는 가상입니다. 실제 유원시설 안전성 검사는 관련 법령(관광진흥법)에 따라 전문 기관이 합니다.</li>
   </ul>
-  <p>글 · 안상선 ((주)M-Robo 대표) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a> · 2026-12-03 · v1.0 · 스토크스 정리 연구실</p>
+  <p>글 · 안상선 ((주)M-Robo 대표) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a> · 2026-12-03 · v1.1 · 스토크스 정리 연구실</p>
 </div></footer>
 <script>
 /*@@SPRITES@@*/
