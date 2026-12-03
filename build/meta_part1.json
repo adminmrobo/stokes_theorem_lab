@@ -1,0 +1,40 @@
+{
+ "title": "1부 · 소용돌이 점검 — 하이퍼 파라미터 안전 점검 — 테두리만 돌아도 안이 보인다",
+ "series": "스토크스 정리 연구실",
+ "number": "1",
+ "creator": [
+  {
+   "name": "안상선",
+   "role": "author",
+   "affiliation": "(주)M-Robo"
+  }
+ ],
+ "contributor": [
+  {
+   "name": "AI 보조 제작",
+   "role": "assistant"
+  }
+ ],
+ "date": "2026-12-03",
+ "version": "1.0",
+ "language": [
+  "ko"
+ ],
+ "license": "",
+ "url": "https://adminmrobo.github.io/stokes_theorem_lab/part1.html",
+ "about": [
+  "lab:concept/circulation",
+  "lab:concept/curl",
+  "lab:concept/stokes-theorem",
+  "lab:concept/right-hand-rule"
+ ],
+ "basedOn": [
+  "eeanimation_stokes",
+  "katz1979",
+  "green1828"
+ ],
+ "educationalLevel": "입문",
+ "learningResourceType": "interactive explainer",
+ "registry": "KG_00_registry 0.2",
+ "suggestedCitation": "안상선 (2026). 1부 · 소용돌이 점검 — 하이퍼 파라미터 안전 점검 — 테두리만 돌아도 안이 보인다. 스토크스 정리 연구실 v1.0."
+}

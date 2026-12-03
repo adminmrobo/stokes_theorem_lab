@@ -1,0 +1,107 @@
+{
+  "series_ko": "스토크스 정리 연구실",
+  "title_ko": "하이퍼 파라미터 안전 점검 — 테두리만 돌아도 안이 보인다",
+  "site_title": "하이퍼 파라미터 안전 점검 — 테두리만 돌아도 안이 보인다",
+  "site_url": "https://adminmrobo.github.io/stokes_theorem_lab/",
+  "updated": "2026-12-03",
+  "skill": "ai-lab-explainer-plain 1.6",
+  "covers": [
+    {
+      "page": "index.html",
+      "id": "cover_index",
+      "status": "done",
+      "method": "GPT 이미지 API(gpt_images.py, jobs.jsonl) 2026-12-03 생성 → 1536×864 WebP",
+      "files": [
+        "img/cover_index.webp",
+        "img/og_cover.png",
+        "img/card_thumb_600.webp"
+      ],
+      "characters": [
+        "doc",
+        "asst",
+        "fly",
+        "jupanbot",
+        "sia",
+        "moa",
+        "x1",
+        "x2",
+        "x3"
+      ],
+      "prompt_for_regeneration": "GPT_IMAGE_PROMPTS/jobs.jsonl#cover_index"
+    },
+    {
+      "page": "part1.html",
+      "id": "cover_part1",
+      "status": "done",
+      "method": "장면 그림 ch01_scene",
+      "files": [
+        "img/ch01_scene.webp"
+      ],
+      "source_of": "cover_index"
+    },
+    {
+      "page": "part2.html",
+      "id": "cover_part2",
+      "status": "done",
+      "method": "장면 그림 ch07_scene",
+      "files": [
+        "img/ch07_scene.webp"
+      ],
+      "source_of": "cover_index"
+    },
+    {
+      "page": "part3.html",
+      "id": "cover_part3",
+      "status": "done",
+      "method": "장면 그림 ch11_scene",
+      "files": [
+        "img/ch11_scene.webp"
+      ],
+      "source_of": "cover_index"
+    }
+  ],
+  "ontology": {
+    "pages": [
+      {
+        "path": "index.html",
+        "kg": true,
+        "export": true
+      },
+      {
+        "path": "part1.html",
+        "kg": true,
+        "export": true
+      },
+      {
+        "path": "part2.html",
+        "kg": true,
+        "export": true
+      },
+      {
+        "path": "part3.html",
+        "kg": true,
+        "export": true
+      }
+    ]
+  },
+  "languages": [
+    "ko"
+  ],
+  "i18n": {
+    "langs": [
+      "ko"
+    ],
+    "pages": [
+      "index.html",
+      "part1.html",
+      "part2.html",
+      "part3.html"
+    ]
+  },
+  "illustrations": {
+    "count": 62,
+    "source": "GPT_IMAGE_PROMPTS/jobs.jsonl",
+    "spec": "표지 1536×864 ≤220KB, 장면 4:3 → 1200×900 ≤180KB, 사물·키프레임 900×900 ≤120KB WebP (공원 지도 151KB 예외)",
+    "note": "ch03_keyframes는 코드로 그린 도식(GPT 두 번 모두 개념이 반대로 나옴)"
+  }
+}

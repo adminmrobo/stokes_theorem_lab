@@ -1,0 +1,162 @@
+{
+ "version": "1.3",
+ "page": "part3",
+ "nodes": [
+  {
+   "id": "lab:method/boundary-patrol",
+   "type": "Method",
+   "label": {
+    "ko": "구역 테두리 순찰",
+    "en": "Boundary patrol by regions"
+   },
+   "page": "part3",
+   "anchor": "#ch11",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "vector-calculus",
+   "domain": [
+    "math",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "구역마다 테두리 순환량을 재 소용돌이 위치를 좁힌다. 구역 수는 사람이 정한다."
+   }
+  },
+  {
+   "id": "lab:limitation/total-not-location",
+   "type": "Limitation",
+   "label": {
+    "ko": "총량은 알아도 위치는 모름",
+    "en": "Total, not location"
+   },
+   "page": "part3",
+   "anchor": "#ch11",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "vector-calculus",
+   "domain": [
+    "math"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "테두리 한 바퀴는 안쪽 합만 알려 준다."
+   }
+  },
+  {
+   "id": "lab:method/sensor-group-anomaly",
+   "type": "Method",
+   "label": {
+    "ko": "센서 묶음 이상 탐지",
+    "en": "Grouped-sensor anomaly detection"
+   },
+   "page": "part3",
+   "anchor": "#ch12",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "vector-calculus",
+   "domain": [
+    "math",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "묶음마다 출입량을 학습한 정상 범위와 비교. 묶음이 크면 작은 이상이 묻힌다."
+   }
+  },
+  {
+   "id": "lab:method/optical-flow-vorticity",
+   "type": "Method",
+   "label": {
+    "ko": "영상 흐름의 회전으로 군중 감지",
+    "en": "Crowd vorticity from optical flow"
+   },
+   "page": "part3",
+   "anchor": "#ch13",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "vector-calculus",
+   "domain": [
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "영상 흐름 화살표의 구역 평균 회전이 기준을 넘으면 경보."
+   }
+  },
+  {
+   "id": "lab:concept/hyperparameter",
+   "type": "Concept",
+   "label": {
+    "ko": "하이퍼 파라미터",
+    "en": "Hyperparameter"
+   },
+   "page": "part3",
+   "anchor": "#ch13",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "vector-calculus",
+   "domain": [
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "학습 전에 사람이 정하는 설정값(구역 크기, 경보 기준, 학습률 등)."
+   }
+  }
+ ],
+ "edges": [
+  {
+   "s": "lab:method/boundary-patrol",
+   "p": "lab:hasLimitation",
+   "o": "lab:limitation/total-not-location",
+   "anchor": "#ch11",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/sensor-group-anomaly",
+   "p": "lab:broader",
+   "o": "lab:topic/anomaly-detection",
+   "anchor": "#ch12",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/optical-flow-vorticity",
+   "p": "lab:broader",
+   "o": "lab:area/vision",
+   "anchor": "#ch13",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/hyperparameter",
+   "p": "lab:broader",
+   "o": "lab:topic/data-splitting",
+   "anchor": "#ch13",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/boundary-patrol",
+   "p": "lab:relatedTo",
+   "o": "lab:concept/hyperparameter",
+   "anchor": "#ch11",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/sensor-group-anomaly",
+   "p": "lab:relatedTo",
+   "o": "lab:concept/hyperparameter",
+   "anchor": "#ch12",
+   "confidence": "high"
+  }
+ ]
+}

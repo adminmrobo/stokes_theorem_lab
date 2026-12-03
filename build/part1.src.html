@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>1부 · 소용돌이 점검 — 하이퍼 파라미터 안전 점검 — 테두리만 돌아도 안이 보인다</title>
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta name="description" content="급류 수조부터 섬이 있는 유수풀까지 — 스토크스 정리 본론. 하루 따라 하기 3차원 실습과 움직이는 그림으로 배우는 스토크스 정리.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="1부 · 소용돌이 점검 — 하이퍼 파라미터 안전 점검 — 테두리만 돌아도 안이 보인다">
+<meta property="og:description" content="급류 수조부터 섬이 있는 유수풀까지 — 스토크스 정리 본론. 하루 따라 하기 3차원 실습과 움직이는 그림으로 배우는 스토크스 정리. 글 · 안상선">
+<meta property="og:url" content="https://adminmrobo.github.io/stokes_theorem_lab/part1.html">
+<meta property="og:image" content="https://adminmrobo.github.io/stokes_theorem_lab/img/og_cover.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://adminmrobo.github.io/stokes_theorem_lab/img/og_cover.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<!--@@CSS@@-->
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+</head>
+<body>
+<nav class="top" aria-label="섹션 바로가기"><div class="row">
+  <a class="logo" href="index.html">하이퍼 파라미터 <i>안전 점검</i></a>
+  <div class="links"><a href="index.html#map">공원 지도</a><a href="#ch01">① 급류 수조</a><a href="#ch02">② 회전목마</a><a href="#ch03">③ 범퍼카 바닥</a><a href="#ch04">④ 커피잔</a><a href="#ch05">⑤ 돔 천막</a><a href="#ch06">⑥ 도넛 유수풀</a><a href="part2.html">2부</a><a href="part3.html">3부</a><a href="#kg">색인</a><a href="#export">꾸러미</a></div>
+</div></nav>
+<header class="hero" id="top"><div class="wrap">
+  <div class="eyebrow">스토크스 정리 연구실 · 하이퍼 파라미터 안전 점검</div>
+  <h1>1부 · 소용돌이 점검</h1>
+  <p class="question">급류 수조부터 섬이 있는 유수풀까지 — 스토크스 정리 본론</p>
+  <p class="lead">1부에서는 원자료 카드 1~6장을 따라 스토크스 정리의 본론을 봅니다. 안쪽 합과 테두리 한 바퀴가 왜 같은지(3장), 방향은 어떻게 정하는지(2장), 곡면을 바꿔도 되는 조건(5장), 구멍이 있을 때(6장)까지.</p>
+  <p class="byline">글 · 안상선 ((주)M-Robo 대표) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a> · 2026-12-03 · v1.0 · <a href="index.html#map">공원 지도로</a></p>
+  <div class="toc13"><a href="#ch01"><img src="img/ch01_scene.webp" alt="" loading="lazy" decoding="async"><span><b>①</b>급류 수조<br><small class="muted">안쪽 회전을 다 더하면 = 테두리 한 바퀴</small></span></a><a href="#ch02"><img src="img/ch02_scene.webp" alt="" loading="lazy" decoding="async"><span><b>②</b>회전목마<br><small class="muted">오른손 규칙</small></span></a><a href="#ch03"><img src="img/ch03_scene.webp" alt="" loading="lazy" decoding="async"><span><b>③</b>범퍼카 바닥<br><small class="muted">공유 경계는 서로 지워진다</small></span></a><a href="#ch04"><img src="img/ch04_scene.webp" alt="" loading="lazy" decoding="async"><span><b>④</b>커피잔<br><small class="muted">커피잔 회전판으로 직접 계산하기</small></span></a><a href="#ch05"><img src="img/ch05_scene.webp" alt="" loading="lazy" decoding="async"><span><b>⑤</b>돔 천막<br><small class="muted">같은 테두리, 다른 곡면</small></span></a><a href="#ch06"><img src="img/ch06_scene.webp" alt="" loading="lazy" decoding="async"><span><b>⑥</b>도넛 유수풀<br><small class="muted">구멍이 있으면 테두리가 둘</small></span></a></div>
+</div></header>
+<main>
+<section class="sec" id="ch01" aria-labelledby="h-ch01"><div class="wrap">
+  <h2 id="h-ch01"><span class="hex">1</span>1장 ① — 안쪽 회전을 다 더하면 = 테두리 한 바퀴 <span class="sub">급류 타기 원형 수조 · 원자료 01 Stokes&#x27; theorem</span></h2>
+  <span class="tag">방법: 스토크스 정리</span><span class="tag">측정: 물레방아(회전 측정기)</span><span class="tag">일상: 욕조 물 빠질 때의 소용돌이</span>
+  <figure class="ill mid"><img src="img/ch01_scene.webp" width="1200" height="900" alt="급류 수조에서 초파리 팀은 작은 물레방아를 띄워 회전을 재고, 주판봇 팀은 둘레 레일을 한 바퀴 돌며 흐름을 잰다. 가운데 하루가 같은 색으로 빛나는 점수판 두 개를 든다" loading="lazy" decoding="async"></figure>
+  <div class="dialog" data-dlg="ch01o"></div>
+  <div class="sum3"><b>이 장을 3줄로</b><ol><li>안쪽을 다 재기: 물이 자리마다 얼마나 도는지(회전)를 작은 조각마다 재서 넓이만큼 더합니다.</li><li>테두리 한 바퀴: 둘레를 따라 물이 미는 양(순환량)을 더합니다.</li><li>둘은 언제나 같습니다. 이것이 스토크스 정리이고, 이 페이지 전체가 "왜 같은가"를 하나씩 확인합니다.</li></ol></div>
+  <div class="easy">
+    <details class="ez-why" open><summary>왜 이 방법을 쓰나</summary><ol><li>문제: 수조 물이 너무 세게 돌면 보트가 뒤집힐 수 있다. 얼마나 도는지 숫자로 재야 한다.</li><li>앞 방법의 한계: 물 한 점의 빠르기(속도)만 재서는 "도는 정도"를 알 수 없다. 곧게 흐르는 빠른 물도 있기 때문이다.</li><li><b>이 방법의 해법: 도는 정도는 두 가지로 잴 수 있다 — 안쪽 회전의 합, 또는 테두리를 도는 순환량. 그리고 두 값은 같다(스토크스 정리).</b></li></ol>
+      <p class="ez-easy"><b>쉽게 말하면</b> 작은 물레방아를 띄우면 그 자리에서 물이 얼마나 도는지 보입니다. 물레방아들이 도는 양을 다 더한 것 = 수조 둘레를 한 바퀴 돌며 물이 미는 양.</p></details>
+    <div class="ez-math"><div class="ez-t">수학 수식을 어려워하는 조수가 대신 물어봅니다 <span class="sub">현장 반장 하루</span></div>
+      <div class="ez-q"><img data-mood="asst_e09" alt="" aria-hidden="true"><p>"회전"이랑 "순환량"이 둘 다 도는 걸 재는 거면, 뭐가 달라요? 식에 동그라미 적분이 두 개나 있어서 겁나요.</p></div>
+      <p><b>학교 수학으로 보면</b> 고등학교 <b>정적분(넓이를 잘게 나눠 더하기)</b>과 중학교 <b>원의 넓이 πr²</b>입니다. 동그라미 붙은 ∮는 "닫힌 길을 한 바퀴 돌며 더하기", ∬는 "넓이를 잘게 나눠 더하기"라고 읽으면 됩니다.</p>
+      <span class="eqline" role="math" aria-label="이 장의 식">∮<sub>∂S</sub> F · dr = ∬<sub>S</sub> (∇ × F) · n dS</span>
+      <table class="ez-tb"><thead><tr><th>식 조각</th><th>읽는 법</th></tr></thead><tbody><tr><td>F</td><td>흐름(물의 속도 화살표). 이 장에서는 F = (−y, x, 0)</td></tr><tr><td>∂S</td><td>"델 에스". 곡면 S의 테두리(수조 둘레)</td></tr><tr><td>F · dr</td><td>테두리를 조금 걸을 때, 걸음 방향으로 물이 민 양</td></tr><tr><td>∇ × F</td><td>"델 크로스 에프", 회전(curl). 그 자리에서 물이 도는 정도. 물레방아 속도의 2배</td></tr><tr><td>n</td><td>곡면에 수직인 화살표(법선). 수조 바닥이면 위쪽 (0, 0, 1)</td></tr><tr><td>dS</td><td>곡면의 아주 작은 조각의 넓이</td></tr></tbody></table>
+      <p><b>숫자로 한 번 해 보기</b> F = (−y, x, 0)에서 회전은 어디서나 (0, 0, 2), 위쪽 성분은 2입니다. 반지름 1 수조의 넓이는 π이니 안쪽 합 = 2 × 3.14 = <b>6.28</b>. 테두리는 반지름 1인 원 둘레 2π를 따라 물이 늘 속도 1로 밀어 주니 1 × 6.28 = <b>6.28</b>. 같습니다.</p>
+      <div class="ez-q ez-c"><img data-mood="asst_e19" alt="" aria-hidden="true"><p>물레방아 속도 × 2 = 회전, 회전 × 넓이 = 안쪽 합. 그게 테두리 한 바퀴랑 같다는 거네요!</p></div></div>
+  </div>
+  <figure class="meta"><img src="img/ch01_metaphor.webp" width="900" height="900" alt="작은 물레방아를 띄우면 그 자리에서 물이 얼마나 도는지 보입니다. 물레방아들이 도는 양을 다 더한 것 = 수조 둘레를 한 바퀴 돌며 물이 미는 양." loading="lazy" decoding="async"><figcaption><b>비슷한 것으로 보면</b>작은 물레방아를 띄우면 그 자리에서 물이 얼마나 도는지 보입니다. 물레방아들이 도는 양을 다 더한 것 = 수조 둘레를 한 바퀴 돌며 물이 미는 양.</figcaption></figure>
+  <div class="pair"><div><div class="tl">일상으로 치면</div>욕조 마개를 뽑으면 물이 소용돌이칩니다. 배수구 둘레에 작은 장난감 배를 띄워 한 바퀴 도는 빠르기만 봐도, 안쪽이 얼마나 세게 도는지 짐작할 수 있습니다.</div><div><div class="tr">인공지능에서는</div>날씨 예보 AI는 바람 화살표 데이터에서 회전(소용돌이도)을 계산해 태풍·저기압의 세기를 판단합니다. 격자마다 회전을 더하는 방법과 둘레 바람을 더하는 방법이 같은 답을 주는지는 수치 계산이 맞는지 확인하는 기본 점검입니다.</div></div>
+  <div data-anim="ch1"></div>
+  <div class="dialog lvtalk" data-dlg="ch01t"></div>
+  <div data-hlab="ch1"></div>
+  <div class="docwrap"><img data-mood="doc_e12" alt="" aria-hidden="true"><div><b>박사의 정리</b> 물이 얼마나 도는지 알고 싶을 때, 안쪽을 다 재지 않아도 테두리 한 바퀴로 알 수 있습니다. 점검 비용이 크게 줄어드는 이유가 여기 있습니다.</div></div>
+  <p class="lim"><b>이 장의 한계</b> 물레방아 속도가 "회전의 절반"인 것은 아주 작은 물레방아일 때의 이야기입니다. 실제 물레방아는 크기가 있어 주변 흐름을 평균 내서 돕니다. 이 장에서는 흐름을 평평한 바닥 위에서만 보았습니다.</p>
+  <div class="quiz" data-quiz="ch01"></div>
+</div></section>
+<section class="sec" id="ch02" aria-labelledby="h-ch02"><div class="wrap">
+  <h2 id="h-ch02"><span class="hex">2</span>2장 ② — 오른손 규칙 — 엄지(법선)가 테두리 방향을 정한다 <span class="sub">회전목마 · 원자료 02 Right-hand rule</span></h2>
+  <span class="tag">방법: 오른손 규칙</span><span class="tag">설정: 법선 방향</span><span class="tag">일상: 병뚜껑 돌리기</span>
+  <figure class="ill mid"><img src="img/ch02_scene.webp" width="1200" height="900" alt="회전목마 앞에서 반대로 돈 초파리와 주판봇이 부딪히고, 하루가 오른손 엄지를 위로 세워 방향을 판정한다" loading="lazy" decoding="async"></figure>
+  <div class="dialog" data-dlg="ch02o"></div>
+  <div class="sum3"><b>이 장을 3줄로</b><ol><li>곡면에는 앞뒤가 있습니다. 앞쪽을 가리키는 수직 화살표가 법선입니다.</li><li>오른손 엄지를 법선에 맞추면, 나머지 손가락이 감기는 쪽이 테두리의 "양의 방향"입니다.</li><li>법선을 뒤집으면 테두리 방향도 뒤집혀서, 정리의 양쪽 값이 함께 부호를 바꿉니다. 그래서 식은 계속 맞습니다.</li></ol></div>
+  <div class="easy">
+    <details class="ez-why" open><summary>왜 이 방법을 쓰나</summary><ol><li>문제: 같은 회전목마를 두 팀이 쟀는데 부호가 반대로 나왔다.</li><li>앞 방법의 한계: "한 바퀴 돌기"만 정하고 어느 쪽으로 도는지는 정하지 않았다. 곡면도 어느 쪽이 앞면인지 정하지 않았다.</li><li><b>이 방법의 해법: 법선(앞면)을 먼저 고르고, 오른손 규칙으로 테두리 방향을 거기에 맞춘다.</b></li></ol>
+      <p class="ez-easy"><b>쉽게 말하면</b> 병뚜껑을 반시계로 돌리면 뚜껑이 위로 올라옵니다. 엄지 = 올라오는 쪽, 손가락 = 돌리는 쪽.</p></details>
+    <div class="ez-math"><div class="ez-t">수학 수식을 어려워하는 조수가 대신 물어봅니다 <span class="sub">현장 반장 하루</span></div>
+      <div class="ez-q"><img data-mood="asst_e09" alt="" aria-hidden="true"><p>법선이 뭐예요? 그리고 엄지를 거꾸로 하면 답이 바뀌는데, 그럼 어느 게 맞는 답이에요?</p></div>
+      <p><b>학교 수학으로 보면</b> 중학교 <b>좌표평면의 방향(반시계 = 양의 각)</b>과 고등학교 <b>벡터의 내적</b>입니다. 회전 화살표와 법선의 내적 (∇ × F) · n은 "회전 중 앞면 쪽으로 솟은 부분"만 뽑아냅니다.</p>
+      <span class="eqline" role="math" aria-label="이 장의 식">n ↦ −n  ⟹  ∂S ↦ −∂S</span>
+      <table class="ez-tb"><thead><tr><th>식 조각</th><th>읽는 법</th></tr></thead><tbody><tr><td>n</td><td>법선. 곡면에 수직이고 길이 1인 화살표(앞면 쪽)</td></tr><tr><td>−n</td><td>뒤집은 법선(뒷면 쪽)</td></tr><tr><td>∂S</td><td>법선에 맞춘 테두리 방향</td></tr><tr><td>⟹</td><td>"그러면". 왼쪽이 바뀌면 오른쪽도 바뀐다</td></tr><tr><td>cos θ</td><td>법선이 위(+z)에서 θ만큼 기울 때, 위로 솟은 회전을 받는 비율</td></tr></tbody></table>
+      <p><b>숫자로 한 번 해 보기</b> 회전 (0, 0, 2) 속에 반지름 1 원판을 둡니다. 엄지가 위(θ = 0°)면 값 = 2 × π × cos 0° = <b>6.28</b>. 엄지를 뒤집으면(θ = 180°) cos 180° = −1이라 <b>−6.28</b>, 테두리 한 바퀴도 반대로 돌아 −6.28. 둘 다 바뀌니 여전히 같습니다.</p>
+      <div class="ez-q ez-c"><img data-mood="asst_e19" alt="" aria-hidden="true"><p>맞는 답이 하나가 아니라, 규칙을 하나로 정하면 양쪽이 늘 같은 거군요!</p></div></div>
+  </div>
+  <figure class="meta"><img src="img/ch02_metaphor.webp" width="900" height="900" alt="병뚜껑을 반시계로 돌리면 뚜껑이 위로 올라옵니다. 엄지 = 올라오는 쪽, 손가락 = 돌리는 쪽." loading="lazy" decoding="async"><figcaption><b>비슷한 것으로 보면</b>병뚜껑을 반시계로 돌리면 뚜껑이 위로 올라옵니다. 엄지 = 올라오는 쪽, 손가락 = 돌리는 쪽.</figcaption></figure>
+  <div class="pair"><div><div class="tl">일상으로 치면</div>오른나사(일반 나사)는 시계 방향으로 돌리면 들어가고 반시계로 돌리면 나옵니다. 오른손 규칙과 같은 약속입니다.</div><div><div class="tr">인공지능에서는</div>3차원 그래픽과 로봇 AI는 면의 앞뒤를 꼭짓점 순서(반시계 = 앞면)로 정합니다. 순서가 뒤집힌 면은 빛을 반대로 받아 화면에서 까맣게 보입니다. 이미지 생성·3D 복원 모델의 결과를 검사할 때 자주 보는 오류입니다.</div></div>
+  <div data-anim="ch2"></div>
+  <div class="dialog lvtalk" data-dlg="ch02t"></div>
+  <div data-hlab="ch2"></div>
+  <div class="docwrap"><img data-mood="doc_e12" alt="" aria-hidden="true"><div><b>박사의 정리</b> 방향을 하나로 약속하는 일은 사소해 보이지만, 두 팀 숫자를 비교하려면 반드시 먼저 해야 합니다. 데이터를 합칠 때 단위와 부호를 맞추는 것과 같습니다.</div></div>
+  <p class="lim"><b>이 장의 한계</b> 여기서는 판판한 원판만 기울였습니다. 휘어진 곡면은 자리마다 법선이 다르지만, 오른손 규칙은 자리마다 똑같이 적용합니다(5장).</p>
+  <div class="quiz" data-quiz="ch02"></div>
+</div></section>
+<section class="sec" id="ch03" aria-labelledby="h-ch03"><div class="wrap">
+  <h2 id="h-ch03"><span class="hex">3</span>3장 ③ — 공유 경계는 서로 지워진다 — 왜 안쪽 합 = 테두리인가 <span class="sub">범퍼카 바닥 · 원자료 03 Interior edges cancel</span></h2>
+  <span class="tag">방법: 조각 나누기</span><span class="tag">원리: 안쪽 경계 상쇄</span><span class="tag">일상: 이웃집 사이 울타리</span>
+  <figure class="ill mid"><img src="img/ch03_scene.webp" width="1200" height="900" alt="범퍼카장 바닥 타일마다 고리 화살표를 그리다 지친 초파리 팀, 하루가 두 타일 사이 반대 화살표가 사라지는 곳을 가리킨다" loading="lazy" decoding="async"></figure>
+  <div class="dialog" data-dlg="ch03o"></div>
+  <div class="sum3"><b>이 장을 3줄로</b><ol><li>곡면을 작은 조각으로 나누고, 조각마다 테두리를 같은 규칙(반시계)으로 돕니다.</li><li>이웃 조각은 공유하는 경계를 서로 반대 방향으로 지나가서, 그 값이 짝지어 0이 됩니다.</li><li>남는 것은 바깥 테두리뿐입니다. 조각이 아주 작아지면 조각 값 = 회전 × 넓이가 되어, 스토크스 정리가 완성됩니다.</li></ol></div>
+  <div class="easy">
+    <details class="ez-why" open><summary>왜 이 방법을 쓰나</summary><ol><li>문제: 1장에서 두 값이 같다는 것은 봤지만, 왜 같은지는 모른다.</li><li>앞 방법의 한계: 숫자 하나가 맞았다고 원리가 증명되지는 않는다.</li><li><b>이 방법의 해법: 곡면을 조각으로 나눠, 안쪽 경계가 짝지어 지워지는 것을 직접 센다.</b></li></ol>
+      <p class="ez-easy"><b>쉽게 말하면</b> 이웃집 두 채가 울타리 하나를 같은 힘으로 양쪽에서 밀면 울타리는 꿈쩍하지 않습니다. 남는 건 두 집 마당 바깥 둘레뿐.</p></details>
+    <div class="ez-math"><div class="ez-t">수학 수식을 어려워하는 조수가 대신 물어봅니다 <span class="sub">현장 반장 하루</span></div>
+      <div class="ez-q"><img data-mood="asst_e09" alt="" aria-hidden="true"><p>조각을 나누면 더 복잡해지는 거 아니에요? 왜 굳이 나눠요?</p></div>
+      <p><b>학교 수학으로 보면</b> 초등학교 <b>도형의 둘레와 넓이</b>, 고등학교 <b>구분구적법(잘게 나눠 넓이 구하기)</b>입니다.</p>
+      <span class="eqline" role="math" aria-label="이 장의 식">∫<sub>e</sub> F · dr + ∫<sub>−e</sub> F · dr = 0</span>
+      <table class="ez-tb"><thead><tr><th>식 조각</th><th>읽는 법</th></tr></thead><tbody><tr><td>e</td><td>이웃 조각이 함께 쓰는 경계 한 줄</td></tr><tr><td>−e</td><td>같은 경계를 반대 방향으로 지나가는 것</td></tr><tr><td>∫<sub>e</sub> F · dr</td><td>경계 e를 따라 흐름이 민 양</td></tr><tr><td>= 0</td><td>같은 길을 반대로 가면 민 양도 반대라 더하면 0</td></tr></tbody></table>
+      <p><b>숫자로 한 번 해 보기</b> 정사각 바닥(한 변 2, 넓이 4)을 2 × 2로 나눕니다. 조각 하나는 넓이 1, 회전 2라 값 2. 네 조각 합 = <b>8</b>. 공유 경계는 4개(가로 2 + 세로 2)이고 모두 지워집니다. 바깥 테두리를 한 바퀴 돌아도 <b>8</b>.</p>
+      <div class="ez-q ez-c"><img data-mood="asst_e19" alt="" aria-hidden="true"><p>나누는 건 계산을 늘리려는 게 아니라, 왜 같은지 보여 주려는 거였네요. 안쪽 선이 다 지워지니까요!</p></div></div>
+  </div>
+  <figure class="meta"><img src="img/ch03_metaphor.webp" width="900" height="900" alt="이웃집 두 채가 울타리 하나를 같은 힘으로 양쪽에서 밀면 울타리는 꿈쩍하지 않습니다. 남는 건 두 집 마당 바깥 둘레뿐." loading="lazy" decoding="async"><figcaption><b>비슷한 것으로 보면</b>이웃집 두 채가 울타리 하나를 같은 힘으로 양쪽에서 밀면 울타리는 꿈쩍하지 않습니다. 남는 건 두 집 마당 바깥 둘레뿐.</figcaption></figure>
+  <div class="pair"><div><div class="tl">일상으로 치면</div>도화지를 여러 장 이어 붙인 큰 그림의 테두리를 재려면, 이음매는 재지 않고 바깥 둘레만 재면 됩니다.</div><div><div class="tr">인공지능에서는</div>컴퓨터로 유체·전자기를 계산하는 시뮬레이션(유한 체적법)은 공간을 작은 조각(체적)들로 나누고, 조각 사이로 오가는 양을 "한쪽에서 나간 만큼 다른 쪽으로 들어온다"고 맞춥니다. 이 상쇄 덕분에 전체 양이 보존됩니다. AI 물리 모델도 이 규칙을 지키는지로 검사합니다.</div></div>
+  <div data-anim="ch3"></div>
+  <div class="dialog lvtalk" data-dlg="ch03t"></div>
+  <div data-hlab="ch3"></div>
+  <div class="docwrap"><img data-mood="doc_e12" alt="" aria-hidden="true"><div><b>박사의 정리</b> 큰 문제를 작은 조각으로 나누고, 조각 사이 주고받는 양이 서로 지워지는지 확인하는 것 — 회계에서 부서 간 거래를 지우고 회사 전체 손익을 보는 것과 같은 생각입니다.</div></div>
+  <p class="lim"><b>이 장의 한계</b> 여기서는 회전이 어디서나 같은 흐름이라 조각 값이 모두 같았습니다. 회전이 자리마다 다르면 조각을 더 잘게 나눠야 조각 값 ≈ 회전 × 넓이가 정확해집니다.</p>
+  <div class="quiz" data-quiz="ch03"></div>
+</div></section>
+<section class="sec" id="ch04" aria-labelledby="h-ch04"><div class="wrap">
+  <h2 id="h-ch04"><span class="hex">4</span>4장 ④ — 커피잔 회전판으로 직접 계산하기 — 2 × π = 2π <span class="sub">커피잔 놀이기구 · 원자료 04 Unit-disk example</span></h2>
+  <span class="tag">방법: 회전 × 넓이</span><span class="tag">예제: 단위 원판</span><span class="tag">일상: 돌아가는 턴테이블</span>
+  <figure class="ill mid"><img src="img/ch04_scene.webp" width="1200" height="900" alt="커피잔 회전판의 반지름을 재는 모아와 X2, 주판을 튕기는 주판봇, 회전판을 보는 하루와 원형 그림을 든 박사" loading="lazy" decoding="async"></figure>
+  <div class="dialog" data-dlg="ch04o"></div>
+  <div class="sum3"><b>이 장을 3줄로</b><ol><li>회전판이 1초에 ω라디안 돌면 바닥 속도는 F = ω(−y, x, 0), 회전은 어디서나 2ω입니다.</li><li>안쪽 합 = 회전 2ω × 넓이 πr². 테두리 한 바퀴 = 가장자리 속도 ωr × 둘레 2πr. 둘 다 2ωπr².</li><li>반지름 1, ω = 1이면 2π ≈ 6.28. 반지름이 2배면 넓이처럼 4배가 됩니다.</li></ol></div>
+  <div class="easy">
+    <details class="ez-why" open><summary>왜 이 방법을 쓰나</summary><ol><li>문제: 회전판이 얼마나 세게 도는지를 하나의 숫자로 점검표에 적어야 한다.</li><li>앞 방법의 한계: 가장자리 속도만 적으면 회전판 크기가 반영되지 않는다.</li><li><b>이 방법의 해법: 회전 × 넓이(= 테두리 순환량) 하나로 적는다.</b></li></ol>
+      <p class="ez-easy"><b>쉽게 말하면</b> 턴테이블 위 가운데 점은 거의 안 움직이고 가장자리는 빠르게 움직이지만, 판 전체는 어디서나 "같은 정도로" 돌고 있습니다. 그 정도가 회전입니다.</p></details>
+    <div class="ez-math"><div class="ez-t">수학 수식을 어려워하는 조수가 대신 물어봅니다 <span class="sub">현장 반장 하루</span></div>
+      <div class="ez-q"><img data-mood="asst_e09" alt="" aria-hidden="true"><p>가운데는 안 움직이는데 회전이 어디서나 2라는 게 이상해요. 가운데는 0 아니에요?</p></div>
+      <p><b>학교 수학으로 보면</b> 중학교 <b>원의 넓이 πr²과 둘레 2πr</b>, 고등학교 <b>호도법(라디안)</b>입니다. 속도(움직임)와 회전(도는 정도)은 다른 양입니다.</p>
+      <span class="eqline" role="math" aria-label="이 장의 식">F = (−y, x, 0),  ∇ × F = 2 ẑ</span>
+      <table class="ez-tb"><thead><tr><th>식 조각</th><th>읽는 법</th></tr></thead><tbody><tr><td>(−y, x, 0)</td><td>점 (x, y)에서 반시계로 도는 화살표. 길이는 중심에서 거리와 같다</td></tr><tr><td>ẑ</td><td>"제트 햇". 위쪽 방향 길이 1 화살표 (0, 0, 1)</td></tr><tr><td>2 ẑ</td><td>회전이 위쪽으로 2. 물레방아는 1초에 1라디안</td></tr><tr><td>πr²</td><td>원판 넓이. r = 1이면 π</td></tr></tbody></table>
+      <p><b>숫자로 한 번 해 보기</b> 반지름 1: 안쪽 합 = 2 × π × 1² = <b>6.28</b>. 테두리: 가장자리 속도 1 × 둘레 2π = <b>6.28</b>. 반지름 2: 2 × π × 4 = <b>25.13</b>, 테두리는 속도 2 × 둘레 4π = 25.13. 반지름이 2배면 4배입니다.</p>
+      <div class="ez-q ez-c"><img data-mood="asst_e19" alt="" aria-hidden="true"><p>가운데에 작은 물레방아를 놓으면 그 자리에서 도니까, 움직이지 않아도 회전은 있는 거네요!</p></div></div>
+  </div>
+  <figure class="meta"><img src="img/ch04_metaphor.webp" width="900" height="900" alt="턴테이블 위 가운데 점은 거의 안 움직이고 가장자리는 빠르게 움직이지만, 판 전체는 어디서나 &quot;같은 정도로&quot; 돌고 있습니다. 그 정도가 회전입니다." loading="lazy" decoding="async"><figcaption><b>비슷한 것으로 보면</b>턴테이블 위 가운데 점은 거의 안 움직이고 가장자리는 빠르게 움직이지만, 판 전체는 어디서나 "같은 정도로" 돌고 있습니다. 그 정도가 회전입니다.</figcaption></figure>
+  <div class="pair"><div><div class="tl">일상으로 치면</div>레코드판(턴테이블) 위 어디에 동전을 올려도 동전은 판과 함께 같은 빠르기로 제자리에서 돕니다. 가운데든 가장자리든.</div><div><div class="tr">인공지능에서는</div>로봇 팔과 자율주행 AI는 물체의 움직임을 "옮겨 가는 부분"과 "제자리에서 도는 부분"으로 나눠 다룹니다. 카메라 두 장면 사이의 움직임에서 회전 성분을 따로 뽑아내는 것이 위치 추정의 기본입니다.</div></div>
+  <div data-anim="ch4"></div>
+  <div class="dialog lvtalk" data-dlg="ch04t"></div>
+  <div data-hlab="ch4"></div>
+  <div class="docwrap"><img data-mood="doc_e12" alt="" aria-hidden="true"><div><b>박사의 정리</b> "2배로 키우면 2배"라는 직감은 넓이 문제에서 자주 틀립니다. AI가 "규모를 2배로 하면 효과도 2배"라고 답하면 무엇의 제곱에 비례하는지 꼭 물어보세요.</div></div>
+  <p class="lim"><b>이 장의 한계</b> 실제 커피잔 놀이기구는 큰 판 위에 작은 잔이 따로 돕니다. 여기서는 큰 판 하나의 회전만 보았습니다.</p>
+  <div class="quiz" data-quiz="ch04"></div>
+</div></section>
+<section class="sec" id="ch05" aria-labelledby="h-ch05"><div class="wrap">
+  <h2 id="h-ch05"><span class="hex">5</span>5장 ⑤ — 같은 테두리, 다른 곡면 — 계산하기 쉬운 쪽을 고른다 <span class="sub">서커스 돔 천막 · 원자료 05 One rim, two surfaces</span></h2>
+  <span class="tag">방법: 곡면 바꾸기</span><span class="tag">조건: 흐름이 매끄러울 것</span><span class="tag">일상: 비눗방울 고리</span>
+  <figure class="ill mid"><img src="img/ch05_scene.webp" width="1200" height="900" alt="같은 테두리를 가진 돔 천막과 평평한 덮개를 초파리와 주판봇이 각각 재고, 하루가 훌라후프로 두 테두리를 맞춰 본다" loading="lazy" decoding="async"></figure>
+  <div class="dialog" data-dlg="ch05o"></div>
+  <div class="sum3"><b>이 장을 3줄로</b><ol><li>스토크스 정리의 한쪽은 테두리만 봅니다. 그러니 테두리가 같으면, 그 테두리에 걸친 어떤 곡면으로 계산해도 값이 같습니다.</li><li>그래서 휘어진 돔 대신 평평한 덮개처럼 계산하기 쉬운 곡면을 골라도 됩니다.</li><li>조건: 두 곡면 사이에서 흐름이 매끄러워야 합니다. 정의되지 않는 줄(소용돌이 기둥)이 끼면 값이 달라집니다.</li></ol></div>
+  <div class="easy">
+    <details class="ez-why" open><summary>왜 이 방법을 쓰나</summary><ol><li>문제: 돔 천막은 휘어져서 자리마다 법선이 달라 계산이 어렵다.</li><li>앞 방법의 한계: 곡면 위를 직접 다 재면 시간이 오래 걸리고 실수가 많다.</li><li><b>이 방법의 해법: 테두리가 같은 평평한 덮개로 바꿔 계산한다. 단, 테두리 방향을 맞추고 흐름이 매끄러운지 확인한다.</b></li></ol>
+      <p class="ez-easy"><b>쉽게 말하면</b> 비눗방울 고리에 붙은 막은 평평하든 부풀든 같은 고리에 매달려 있습니다. 고리만 같으면 막 모양은 바꿔도 됩니다.</p></details>
+    <div class="ez-math"><div class="ez-t">수학 수식을 어려워하는 조수가 대신 물어봅니다 <span class="sub">현장 반장 하루</span></div>
+      <div class="ez-q"><img data-mood="asst_e09" alt="" aria-hidden="true"><p>곡면이 달라졌는데 어떻게 값이 같아요? 그리고 "매끄럽다"는 게 무슨 뜻이에요?</p></div>
+      <p><b>학교 수학으로 보면</b> 고등학교 <b>함수의 연속(끊기지 않음)과 미분 가능(뾰족하지 않음)</b>입니다. "매끄럽다"는 흐름이 곡면 근처 어디서나 정해져 있고 미분할 수 있다는 뜻입니다.</p>
+      <span class="eqline" role="math" aria-label="이 장의 식">∬<sub>S₁</sub> (∇ × F) · dS = ∬<sub>S₂</sub> (∇ × F) · dS</span>
+      <table class="ez-tb"><thead><tr><th>식 조각</th><th>읽는 법</th></tr></thead><tbody><tr><td>S₁</td><td>돔 천막 곡면 (바깥쪽 법선)</td></tr><tr><td>S₂</td><td>평평한 덮개 (위쪽 법선 +ẑ)</td></tr><tr><td>dS</td><td>n dS를 줄여 쓴 것. 작은 조각의 넓이 × 법선</td></tr><tr><td>같은 테두리</td><td>둘 다 바닥의 반지름 1 원, 같은 방향(위에서 볼 때 반시계)</td></tr></tbody></table>
+      <p><b>숫자로 한 번 해 보기</b> 흐름 F = (−y, x, 0). 덮개(h = 0): 2 × π = <b>6.28</b>. 높이 1 돔: 휘어진 곡면을 잘게 나눠 컴퓨터로 더하면 <b>6.28</b>. 기둥 소용돌이(세기 1)를 켜면 테두리는 12.57로 늘지만 곡면 쪽은 6.28 그대로 — <b>어긋납니다</b>.</p>
+      <div class="ez-q ez-c"><img data-mood="asst_e19" alt="" aria-hidden="true"><p>쉬운 곡면을 골라도 되는데, 그 사이에 구멍(정의 안 되는 줄)이 없는지 먼저 봐야 하는군요.</p></div></div>
+  </div>
+  <figure class="meta"><img src="img/ch05_metaphor.webp" width="900" height="900" alt="비눗방울 고리에 붙은 막은 평평하든 부풀든 같은 고리에 매달려 있습니다. 고리만 같으면 막 모양은 바꿔도 됩니다." loading="lazy" decoding="async"><figcaption><b>비슷한 것으로 보면</b>비눗방울 고리에 붙은 막은 평평하든 부풀든 같은 고리에 매달려 있습니다. 고리만 같으면 막 모양은 바꿔도 됩니다.</figcaption></figure>
+  <div class="pair"><div><div class="tl">일상으로 치면</div>비눗방울 고리를 불면 막이 부풀어도 고리는 그대로입니다. 고리를 지나가는 바람의 양은 막 모양과 상관없습니다.</div><div><div class="tr">인공지능에서는</div>AI 모델도 "같은 결과를 내는 더 쉬운 계산"으로 바꿔 빨라집니다. 단, 바꾸기 전에 가정(매끄러움, 특이점 없음)이 지켜지는지 확인하지 않으면 엉뚱한 값을 자신 있게 냅니다.</div></div>
+  <div data-anim="ch5"></div>
+  <div class="dialog lvtalk" data-dlg="ch05t"></div>
+  <div data-hlab="ch5"></div>
+  <div class="aic"><b>AI 판단 코너 — 이 답, 믿어도 될까?</b><div class="claim">한 AI 도우미가 "돔이 높을수록 지나가는 회전이 많아지므로, 돔 천막의 값은 덮개보다 크다"고 답했습니다.</div><details><summary>확인 질문 세 가지 펼치기</summary><ol><li>테두리가 같은가? → 같다. 그렇다면 값도 같아야 한다.</li><li>실습에서 돔 높이를 0 → 1.5로 바꿔 보면 값이 6.28로 그대로인가? → 그대로다.</li><li>값이 달라지는 경우는 무엇인가? → 흐름이 정의되지 않는 줄이 곡면 사이에 있을 때(기둥 소용돌이).</li></ol><p>AI의 답은 "넓은 곡면 = 큰 값"이라는 그럴듯한 직감에서 나온 오류입니다. 조건을 묻고 숫자를 직접 확인하면 걸러낼 수 있습니다.</p></details></div>
+  <div class="docwrap"><img data-mood="doc_e12" alt="" aria-hidden="true"><div><b>박사의 정리</b> 계산을 쉽게 바꾸는 요령은 강력하지만, 바꿔도 되는 조건을 먼저 확인해야 합니다. "조건부터 묻기"가 AI 결과를 검토하는 첫 질문입니다.</div></div>
+  <p class="lim"><b>이 장의 한계</b> 기둥 소용돌이는 z축 위에서 속도가 끝없이 커져 실제 물에서는 생기지 않습니다. 정리의 조건이 왜 필요한지 보여 주려고 넣은 예입니다.</p>
+  <div class="quiz" data-quiz="ch05"></div>
+</div></section>
+<section class="sec" id="ch06" aria-labelledby="h-ch06"><div class="wrap">
+  <h2 id="h-ch06"><span class="hex">6</span>6장 ⑥ — 구멍이 있으면 테두리가 둘 — 안쪽은 반대로 돈다 <span class="sub">섬이 있는 도넛형 유수풀 · 원자료 06 Surface with a hole</span></h2>
+  <span class="tag">방법: 테두리 모두 더하기</span><span class="tag">규칙: 곡면을 늘 왼쪽에</span><span class="tag">일상: 베이글 둘레</span>
+  <figure class="ill mid"><img src="img/ch06_scene.webp" width="1200" height="900" alt="도넛 모양 유수풀에서 주판봇 팀이 바깥만 돌고, 섬 위 X3가 손을 흔들며, 하루가 섬 둘레의 반대 방향 고리를 가리킨다" loading="lazy" decoding="async"></figure>
+  <div class="dialog" data-dlg="ch06o"></div>
+  <div class="sum3"><b>이 장을 3줄로</b><ol><li>곡면에 구멍이 있으면 테두리가 여러 개입니다. 모든 테두리를 더해야 합니다.</li><li>방향 규칙: 테두리를 걸을 때 곡면(물)이 늘 왼쪽에 있게 걷습니다. 그러면 바깥은 반시계, 안쪽(섬 둘레)은 시계 방향이 됩니다.</li><li>안쪽 테두리를 빠뜨리면 값이 틀립니다. 구멍 넓이만큼의 회전이 빠지지 않고 남기 때문입니다.</li></ol></div>
+  <div class="easy">
+    <details class="ez-why" open><summary>왜 이 방법을 쓰나</summary><ol><li>문제: 섬이 있는 유수풀은 물이 고리 모양이다.</li><li>앞 방법의 한계: 바깥 둘레만 돌면 섬 자리(물이 없는 곳)의 회전까지 포함한 값이 나온다.</li><li><b>이 방법의 해법: 섬 둘레를 반대 방향으로 더해 그 몫을 빼 준다.</b></li></ol>
+      <p class="ez-easy"><b>쉽게 말하면</b> 베이글을 개미 두 마리가 걷습니다. 한 마리는 바깥 가장자리, 한 마리는 구멍 가장자리. 둘 다 빵을 왼쪽에 두고 걸으면 서로 반대 방향으로 돕니다.</p></details>
+    <div class="ez-math"><div class="ez-t">수학 수식을 어려워하는 조수가 대신 물어봅니다 <span class="sub">현장 반장 하루</span></div>
+      <div class="ez-q"><img data-mood="asst_e09" alt="" aria-hidden="true"><p>안쪽은 왜 반대로 돌아요? 둘 다 반시계로 돌면 안 돼요?</p></div>
+      <p><b>학교 수학으로 보면</b> 중학교 <b>도넛 모양(고리) 넓이 = 큰 원 − 작은 원</b>입니다. 안쪽을 반대로 도는 것은 "작은 원을 빼는 것"과 같습니다.</p>
+      <span class="eqline" role="math" aria-label="이 장의 식">∂S = C<sub>바깥</sub> + C<sub>안쪽</sub></span>
+      <table class="ez-tb"><thead><tr><th>식 조각</th><th>읽는 법</th></tr></thead><tbody><tr><td>∂S</td><td>고리 모양 곡면의 테두리 전체</td></tr><tr><td>C<sub>바깥</sub></td><td>바깥 벽 둘레. 위에서 볼 때 반시계</td></tr><tr><td>C<sub>안쪽</sub></td><td>섬 둘레. 위에서 볼 때 시계</td></tr><tr><td>+</td><td>두 테두리 값을 방향을 지켜 더한다</td></tr></tbody></table>
+      <p><b>숫자로 한 번 해 보기</b> 섬 반지름 0.5. 바깥(반시계) = 2π × 1² = <b>6.28</b>. 안쪽(시계) = −2π × 0.5² = <b>−1.57</b>. 합 4.71 = 물 위 회전 합 2 × π(1² − 0.5²) = <b>4.71</b>. 바깥만 돌면 6.28로 틀립니다.</p>
+      <div class="ez-q ez-c"><img data-mood="asst_e19" alt="" aria-hidden="true"><p>안쪽을 반대로 도는 게 결국 섬 넓이를 빼는 거였네요. 고리 넓이 공식이랑 같아요!</p></div></div>
+  </div>
+  <figure class="meta"><img src="img/ch06_metaphor.webp" width="900" height="900" alt="베이글을 개미 두 마리가 걷습니다. 한 마리는 바깥 가장자리, 한 마리는 구멍 가장자리. 둘 다 빵을 왼쪽에 두고 걸으면 서로 반대 방향으로 돕니다." loading="lazy" decoding="async"><figcaption><b>비슷한 것으로 보면</b>베이글을 개미 두 마리가 걷습니다. 한 마리는 바깥 가장자리, 한 마리는 구멍 가장자리. 둘 다 빵을 왼쪽에 두고 걸으면 서로 반대 방향으로 돕니다.</figcaption></figure>
+  <div class="pair"><div><div class="tl">일상으로 치면</div>운동장 트랙 안에 축구장이 있으면, 트랙(고리)의 넓이는 바깥 둘레 안쪽 넓이에서 축구장 넓이를 뺀 것입니다.</div><div><div class="tr">인공지능에서는</div>이미지 인식 AI가 물체 테두리를 찾을 때 도넛·글자 "ㅇ"처럼 구멍이 있는 모양은 바깥 윤곽과 안쪽 윤곽을 반대 방향으로 기록합니다. 안쪽 윤곽을 빠뜨리면 구멍이 메워진 모양으로 잘못 인식합니다.</div></div>
+  <div data-anim="ch6"></div>
+  <div class="dialog lvtalk" data-dlg="ch06t"></div>
+  <div data-hlab="ch6"></div>
+  <div class="docwrap"><img data-mood="doc_e12" alt="" aria-hidden="true"><div><b>박사의 정리</b> 빠뜨린 경계 하나가 전체 숫자를 틀리게 만듭니다. 점검표에 "모든 테두리를 셌는가"를 한 줄 넣는 이유입니다.</div></div>
+  <p class="lim"><b>이 장의 한계</b> 섬이 여러 개면 섬마다 둘레를 시계 방향으로 더합니다. 이 장에서는 섬 하나만 보았습니다.</p>
+  <div class="quiz" data-quiz="ch06"></div>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <div class="nextpart"><a href="index.html#map">← 공원 지도</a><a href="part2.html">2부 · 다른 구역도 같은 원리일까 →</a></div>
+  <h3>원자료와 다르게 쓴 곳</h3><ul><li>원자료 4번 카드는 "회전 ∇ × F = 2ẑ"를 보이며 결과 2π만 적습니다. 이 페이지에서는 "물레방아는 회전의 절반 속도로 돈다"는 점을 함께 밝힙니다(1장).</li><li>원자료 5번 카드의 "돔은 바깥쪽 법선, 원판은 위쪽 법선"은 맞지만, 두 곡면 사이에 흐름이 정의되지 않는 곳이 없어야 한다는 조건은 짧게만 나옵니다. 이 페이지에서는 기둥 소용돌이 예로 그 조건이 깨질 때를 보여 줍니다(5장).</li><li>원자료 7·8·9번 카드의 내용은 그대로 따르되, 무대는 이 페이지가 새로 정했습니다(평면 안내도, 급수관이 있는 아쿠아리움, 롤러코스터 오르막).</li><li>3부(11~13장)는 원자료에 없는 추가입니다. 수치는 교육용으로 만든 예시이며, 실제 시설·제품의 값이 아닙니다.</li></ul>
+  <h3>그림과 자료</h3>
+  <ul>
+    <li>원자료: @eeanimation 「Vector Calculus / Stokes Series」 인포그래픽 10장. 순서와 주제를 따랐고, 그림과 이야기는 새로 만들었습니다.</li>
+    <li>표지·장면·비유·키프레임 그림: GPT 이미지 생성으로 만든 16비트 픽셀풍 그림(지시문은 저장소 GPT_IMAGE_PROMPTS). 캐릭터: <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">연구실 캐릭터 팩</a>. 3장 키프레임은 코드로 그린 도식.</li>
+    <li>3차원 실습과 움직이는 그림은 외부 라이브러리 없이 이 페이지의 코드가 그립니다. 모든 값은 저장소의 검산 스크립트(code/check_numbers.js)로 확인했습니다.</li>
+    <li>테마파크 "하이퍼 파라미터"와 점검 이야기는 가상입니다. 실제 유원시설 안전성 검사는 관련 법령(관광진흥법)에 따라 전문 기관이 합니다.</li>
+  </ul>
+  <p>글 · 안상선 ((주)M-Robo 대표) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a> · 2026-12-03 · v1.0 · 스토크스 정리 연구실</p>
+</div></footer>
+<script>
+/*@@SPRITES@@*/
+/*@@COMMON@@*/
+/*@@STK@@*/
+/*@@PAGE:part1@@*/
+</script>
+</body>
+</html>

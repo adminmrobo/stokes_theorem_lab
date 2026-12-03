@@ -1,0 +1,231 @@
+[
+ {
+  "id": "eeanimation_stokes",
+  "type": "graphic",
+  "title": "Vector Calculus / Stokes Series (10 cards)",
+  "author": [
+   {
+    "literal": "@eeanimation"
+   }
+  ],
+  "accessed": {
+   "date-parts": [
+    [
+     2026,
+     12,
+     3
+    ]
+   ]
+  },
+  "lab": {
+   "work": "lab:work/eeanimation_stokes",
+   "role": "background",
+   "supports": [
+    "lab:concept/stokes-theorem"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": false,
+    "url": false
+   },
+   "checkedBy": "사용자 제공 인포그래픽 10장에서 옮김. 원 게시처·게시일은 받지 못함",
+   "note": "순서와 주제만 참고, 그림과 이야기는 새로 만듦"
+  }
+ },
+ {
+  "id": "katz1979",
+  "type": "article-journal",
+  "title": "The History of Stokes' Theorem",
+  "author": [
+   {
+    "family": "Katz",
+    "given": "Victor J."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1979
+    ]
+   ]
+  },
+  "container-title": "Mathematics Magazine",
+  "volume": "52",
+  "issue": "3",
+  "page": "146-156",
+  "lab": {
+   "work": "lab:work/katz1979",
+   "role": "source",
+   "supports": [
+    "lab:concept/generalized-stokes"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "url": false
+   },
+   "checkedBy": "서지 정보 확인"
+  }
+ },
+ {
+  "id": "green1828",
+  "type": "book",
+  "title": "An Essay on the Application of Mathematical Analysis to the Theories of Electricity and Magnetism",
+  "author": [
+   {
+    "family": "Green",
+    "given": "George"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1828
+    ]
+   ]
+  },
+  "lab": {
+   "work": "lab:work/green1828",
+   "role": "source",
+   "supports": [
+    "lab:concept/greens-theorem"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "url": false
+   },
+   "checkedBy": "서지 정보 확인"
+  }
+ },
+ {
+  "id": "horn1981",
+  "type": "article-journal",
+  "title": "Determining Optical Flow",
+  "author": [
+   {
+    "family": "Horn",
+    "given": "Berthold K. P."
+   },
+   {
+    "family": "Schunck",
+    "given": "Brian G."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1981
+    ]
+   ]
+  },
+  "container-title": "Artificial Intelligence",
+  "volume": "17",
+  "page": "185-203",
+  "lab": {
+   "work": "lab:work/horn1981",
+   "role": "source",
+   "supports": [
+    "lab:method/optical-flow-vorticity"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "url": false
+   },
+   "checkedBy": "서지 정보 확인"
+  }
+ },
+ {
+  "id": "helbing2007",
+  "type": "article-journal",
+  "title": "Dynamics of Crowd Disasters: An Empirical Study",
+  "author": [
+   {
+    "family": "Helbing",
+    "given": "Dirk"
+   },
+   {
+    "family": "Johansson",
+    "given": "Anders"
+   },
+   {
+    "family": "Al-Abideen",
+    "given": "Habib Zein"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2007
+    ]
+   ]
+  },
+  "container-title": "Physical Review E",
+  "volume": "75",
+  "page": "046109",
+  "lab": {
+   "work": "lab:work/helbing2007",
+   "role": "source",
+   "supports": [
+    "lab:method/optical-flow-vorticity"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "url": false
+   },
+   "checkedBy": "서지 정보 확인"
+  }
+ },
+ {
+  "id": "bergstra2012",
+  "type": "article-journal",
+  "title": "Random Search for Hyper-Parameter Optimization",
+  "author": [
+   {
+    "family": "Bergstra",
+    "given": "James"
+   },
+   {
+    "family": "Bengio",
+    "given": "Yoshua"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2012
+    ]
+   ]
+  },
+  "container-title": "Journal of Machine Learning Research",
+  "volume": "13",
+  "page": "281-305",
+  "lab": {
+   "work": "lab:work/bergstra2012",
+   "role": "source",
+   "supports": [
+    "lab:concept/hyperparameter"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "url": false
+   },
+   "checkedBy": "서지 정보 확인"
+  }
+ }
+]

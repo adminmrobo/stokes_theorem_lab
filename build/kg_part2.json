@@ -1,0 +1,196 @@
+{
+ "version": "1.3",
+ "page": "part2",
+ "nodes": [
+  {
+   "id": "lab:concept/greens-theorem",
+   "type": "Concept",
+   "label": {
+    "ko": "그린 정리",
+    "en": "Green's theorem"
+   },
+   "page": "part2",
+   "anchor": "#ch07",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "vector-calculus",
+   "domain": [
+    "math"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "평면판 스토크스 정리. 테두리 순환량 = 안쪽 Qₓ − Pᵧ의 합."
+   }
+  },
+  {
+   "id": "lab:concept/divergence-theorem",
+   "type": "Concept",
+   "label": {
+    "ko": "발산 정리",
+    "en": "Divergence theorem"
+   },
+   "page": "part2",
+   "anchor": "#ch08",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "vector-calculus",
+   "domain": [
+    "math"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "닫힌 겉면으로 나가는 양 = 안의 발산(솟는 양)의 합."
+   }
+  },
+  {
+   "id": "lab:method/mass-balance-leak",
+   "type": "Method",
+   "label": {
+    "ko": "물질 수지로 누수 찾기",
+    "en": "Mass balance"
+   },
+   "page": "part2",
+   "anchor": "#ch08",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "vector-calculus",
+   "domain": [
+    "math"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "들어온 양 − 정상 출구 양 = 새는 양(비압축성)."
+   }
+  },
+  {
+   "id": "lab:concept/fundamental-theorem-calculus",
+   "type": "Concept",
+   "label": {
+    "ko": "미적분 기본정리",
+    "en": "Fundamental theorem of calculus"
+   },
+   "page": "part2",
+   "anchor": "#ch09",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "vector-calculus",
+   "domain": [
+    "math"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "기울기의 합 = 끝 값 − 처음 값. 스토크스 정리의 1차원판."
+   }
+  },
+  {
+   "id": "lab:concept/generalized-stokes",
+   "type": "Concept",
+   "label": {
+    "ko": "일반화된 스토크스 정리",
+    "en": "Generalized Stokes theorem"
+   },
+   "page": "part2",
+   "anchor": "#ch10",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "vector-calculus",
+   "domain": [
+    "math"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "∫_M dω = ∫_∂M ω. 미분형식으로 쓴 안 = 테두리."
+   }
+  },
+  {
+   "id": "lab:concept/differential-form",
+   "type": "Concept",
+   "label": {
+    "ko": "미분형식",
+    "en": "Differential form"
+   },
+   "page": "part2",
+   "anchor": "#ch10",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "vector-calculus",
+   "domain": [
+    "math"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "테두리에서 더할 것 ω와 안에서 더할 꼴 dω의 공통 언어."
+   }
+  }
+ ],
+ "edges": [
+  {
+   "s": "lab:concept/greens-theorem",
+   "p": "lab:broader",
+   "o": "lab:topic/differential-forms",
+   "anchor": "#ch07",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/divergence-theorem",
+   "p": "lab:broader",
+   "o": "lab:topic/differential-forms",
+   "anchor": "#ch08",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/mass-balance-leak",
+   "p": "lab:relatedTo",
+   "o": "lab:concept/divergence-theorem",
+   "anchor": "#ch08",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/fundamental-theorem-calculus",
+   "p": "lab:broader",
+   "o": "lab:topic/calculus-optimization-math",
+   "anchor": "#ch09",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/generalized-stokes",
+   "p": "lab:broader",
+   "o": "lab:topic/differential-forms",
+   "anchor": "#ch10",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/differential-form",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/generalized-stokes",
+   "anchor": "#ch10",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/greens-theorem",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/generalized-stokes",
+   "anchor": "#ch10",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/fundamental-theorem-calculus",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/generalized-stokes",
+   "anchor": "#ch10",
+   "confidence": "high"
+  }
+ ]
+}
